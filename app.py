@@ -72,13 +72,13 @@ def load_context_data():
       except Exception:
         continue
 
-  # 2. Baca berkas PDF
+  # 2. Baca seluruh halaman berkas PDF (tanpa batas 20 halaman)
   for f in os.listdir("."):
     if f.endswith(".pdf"):
       try:
         with open(f, "rb") as file:
           reader = PyPDF2.PdfReader(file)
-          for page in reader.pages[:20]:
+          for page in reader.pages:
             extracted = page.extract_text()
             if extracted:
               pdf_data += extracted + "\n"
@@ -87,7 +87,7 @@ def load_context_data():
 
   gabungan = f"DATA RESMI JADWAL POLIKLINIK RSUD KOTA BANDUNG:\n{txt_data}\n\nMATERI EDUKASI KESEHATAN:\n{pdf_data}"
   return (
-      gabungan[:120000]
+      gabungan[:500000]
       if txt_data or pdf_data
       else "Materi promosi kesehatan dan informasi poliklinik."
   )
